@@ -4,6 +4,7 @@ import {Route, Routes} from 'react-router'
 import {CatalogPage} from "./pages/CatalogPage.tsx";
 import ProgrammePage from "./pages/ProgrammePage.tsx";
 import {FilmPage} from "./pages/FilmPage.tsx";
+import {NotFoundPage} from "./pages/NotFoundPage.tsx";
 
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
                     <Route path={"/films"} element={<CatalogPage/>}/>
                     <Route path={"/films/:slug"} element={<FilmPage/>}/>
                     <Route path={"/programme"} element={<ProgrammePage/>}/>
+                    <Route path={"*"} element={<NotFoundPage/>}/>
                 </Routes>
             </main>
         </>
