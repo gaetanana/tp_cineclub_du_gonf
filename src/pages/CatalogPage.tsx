@@ -1,4 +1,5 @@
 import {films} from './../datas/films'
+import CardFilmCatalog from "../components/CardFilmCatalog.tsx";
 
 export function CatalogPage() {
     return (
@@ -7,10 +8,8 @@ export function CatalogPage() {
             <ul className="film-grid">
                 {/* map crée une carte par film ; le slug identifie la carte dans la liste. */}
                 {films.map((film) => (
-                    <li key={film.slug} className="film-card">
-                        <p className="meta">{film.year} · {film.genre}</p>
-                        <h2>{film.title}</h2>
-                    </li>
+                    <CardFilmCatalog slug={film.slug} genre={film.genre} title={film.title} year={film.year}
+                                     summary={film.summary}/>
                 ))}
             </ul>
         </section>

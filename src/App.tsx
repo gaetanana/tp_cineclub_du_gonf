@@ -1,14 +1,22 @@
-import { SiteHeader } from './components/SiteHeader'
-import { HomePage } from './pages/HomePage'
-import { CatalogPage } from './pages/CatalogPage'
+import {SiteHeader} from './components/SiteHeader'
+import {HomePage} from './pages/HomePage'
+import {Route, Routes} from 'react-router'
+import {CatalogPage} from "./pages/CatalogPage.tsx";
+import ProgrammePage from "./pages/ProgrammePage.tsx";
+import {FilmPage} from "./pages/FilmPage.tsx";
+
 
 export default function App() {
     return (
         <>
-            <SiteHeader />
+            <SiteHeader/>
             <main className="shell">
-                <HomePage />
-                <CatalogPage />
+                <Routes>
+                    <Route path="/" element={<HomePage/>}/>
+                    <Route path={"/films"} element={<CatalogPage/>}/>
+                    <Route path={"/films/:slug"} element={<FilmPage/>}/>
+                    <Route path={"/programme"} element={<ProgrammePage/>}/>
+                </Routes>
             </main>
         </>
     )
